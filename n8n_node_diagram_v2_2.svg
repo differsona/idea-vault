@@ -1,0 +1,538 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1500" width="1400" height="1500">
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP', sans-serif; }
+      .title { font-size: 20px; font-weight: bold; fill: #ffffff; }
+      .subtitle { font-size: 10px; fill: #999999; }
+      .wf-title { font-size: 12px; font-weight: bold; }
+      .node-title { font-size: 8.5px; font-weight: bold; fill: #ffffff; }
+      .node-text { font-size: 7px; fill: #dddddd; }
+      .node-text-sm { font-size: 6.5px; fill: #aaaaaa; }
+      .sect-title { font-size: 10px; font-weight: bold; fill: #888888; }
+      .table-label { font-size: 8px; fill: #e0e0e0; }
+      .table-detail { font-size: 6.5px; fill: #aaaaaa; }
+      .ch-label { font-size: 7.5px; fill: #ffffff; }
+      .ch-detail { font-size: 6.5px; fill: #bbbbbb; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1500" fill="#16161e"/>
+
+  <!-- Title -->
+  <text x="700" y="30" text-anchor="middle" class="title">아이디어 워크플로우 — n8n Node 흐름도 (v2.2)</text>
+
+  <!-- Legend -->
+  <rect x="140" y="42" width="14" height="14" rx="3" fill="#ef4444"/>
+  <text x="160" y="54" font-size="8" fill="#ccc">Trigger</text>
+  <rect x="230" y="42" width="14" height="14" rx="3" fill="#3b82f6"/>
+  <text x="250" y="54" font-size="8" fill="#ccc">Logic · Code · IF</text>
+  <rect x="370" y="42" width="14" height="14" rx="3" fill="#22c55e"/>
+  <text x="390" y="54" font-size="8" fill="#ccc">AI Agent</text>
+  <rect x="480" y="42" width="14" height="14" rx="3" fill="#8b5cf6"/>
+  <text x="500" y="54" font-size="8" fill="#ccc">Database (Supabase)</text>
+  <rect x="640" y="42" width="14" height="14" rx="3" fill="#f59e0b"/>
+  <text x="660" y="54" font-size="8" fill="#ccc">Output (Telegram/Notion)</text>
+  <rect x="820" y="42" width="14" height="14" rx="3" fill="#06b6d4"/>
+  <text x="840" y="54" font-size="8" fill="#ccc">HTTP / API</text>
+  <rect x="960" y="42" width="14" height="14" rx="3" fill="#ec4899"/>
+  <text x="980" y="54" font-size="8" fill="#ccc">Execute Sub-WF</text>
+
+  <!-- ============ WF1 (독립) ============ -->
+  <text x="30" y="85" class="wf-title" fill="#5fa8d3">WF1: L1 수집 (독립)</text>
+
+  <rect x="30" y="95" width="100" height="35" rx="5" fill="#ef4444"/>
+  <text x="80" y="110" text-anchor="middle" class="node-title">Telegram Trigger</text>
+  <text x="80" y="122" text-anchor="middle" class="node-text-sm">메시지 수신</text>
+
+  <rect x="150" y="95" width="80" height="35" rx="5" fill="#3b82f6"/>
+  <text x="190" y="110" text-anchor="middle" class="node-title">IF</text>
+  <text x="190" y="122" text-anchor="middle" class="node-text-sm">텍스트 확인 ★</text>
+
+  <rect x="250" y="95" width="100" height="35" rx="5" fill="#3b82f6"/>
+  <text x="300" y="110" text-anchor="middle" class="node-title">Switch Node</text>
+  <text x="300" y="122" text-anchor="middle" class="node-text-sm">명령어 분기</text>
+
+  <rect x="250" y="145" width="100" height="35" rx="5" fill="#22c55e"/>
+  <text x="300" y="160" text-anchor="middle" class="node-title">AI Agent</text>
+  <text x="300" y="172" text-anchor="middle" class="node-text-sm">DeepSeek L1 분류</text>
+
+  <rect x="370" y="145" width="90" height="35" rx="5" fill="#3b82f6"/>
+  <text x="415" y="160" text-anchor="middle" class="node-title">Code Node</text>
+  <text x="415" y="172" text-anchor="middle" class="node-text-sm">UUID+딥링크</text>
+
+  <rect x="250" y="195" width="90" height="35" rx="5" fill="#8b5cf6"/>
+  <text x="295" y="210" text-anchor="middle" class="node-title">Supabase</text>
+  <text x="295" y="222" text-anchor="middle" class="node-text-sm">ideas INSERT</text>
+
+  <rect x="355" y="195" width="100" height="35" rx="5" fill="#8b5cf6"/>
+  <text x="405" y="210" text-anchor="middle" class="node-title">Supabase</text>
+  <text x="405" y="222" text-anchor="middle" class="node-text-sm">idea_events INSERT</text>
+
+  <rect x="250" y="245" width="105" height="35" rx="5" fill="#ec4899"/>
+  <text x="302" y="260" text-anchor="middle" class="node-title">Execute Sub-WF</text>
+  <text x="302" y="272" text-anchor="middle" class="node-text-sm">→ WF5 관계탐지</text>
+
+  <rect x="370" y="245" width="105" height="35" rx="5" fill="#ec4899"/>
+  <text x="422" y="260" text-anchor="middle" class="node-title">Execute Sub-WF</text>
+  <text x="422" y="272" text-anchor="middle" class="node-text-sm">→ WF4 임베딩</text>
+
+  <rect x="250" y="295" width="90" height="35" rx="5" fill="#f59e0b"/>
+  <text x="295" y="310" text-anchor="middle" class="node-title">Telegram</text>
+  <text x="295" y="322" text-anchor="middle" class="node-text-sm">L1 완료+딥링크</text>
+
+  <!-- WF1 Arrows -->
+  <line x1="130" y1="112" x2="150" y2="112" stroke="#666" stroke-width="1"/>
+  <line x1="230" y1="112" x2="250" y2="112" stroke="#666" stroke-width="1"/>
+  <line x1="300" y1="130" x2="300" y2="145" stroke="#666" stroke-width="1"/>
+  <line x1="350" y1="162" x2="370" y2="162" stroke="#666" stroke-width="1"/>
+  <line x1="300" y1="180" x2="300" y2="195" stroke="#666" stroke-width="1"/>
+  <line x1="340" y1="212" x2="355" y2="212" stroke="#666" stroke-width="1"/>
+  <line x1="300" y1="230" x2="300" y2="245" stroke="#666" stroke-width="1"/>
+  <line x1="355" y1="262" x2="370" y2="262" stroke="#666" stroke-width="1"/>
+  <line x1="300" y1="280" x2="300" y2="295" stroke="#666" stroke-width="1"/>
+
+  <!-- ============ WF4 (독립 Sub-WF) ============ -->
+  <text x="530" y="85" class="wf-title" fill="#81b29a">WF4: 임베딩 저장 (독립 Sub-WF) ★</text>
+
+  <rect x="530" y="95" width="120" height="30" rx="5" fill="#8b5cf6"/>
+  <text x="590" y="114" text-anchor="middle" class="node-title">Supabase: ideas+contents 조회</text>
+
+  <rect x="530" y="135" width="120" height="30" rx="5" fill="#3b82f6"/>
+  <text x="590" y="154" text-anchor="middle" class="node-title">Code: 스냅샷 JSON</text>
+
+  <rect x="530" y="175" width="120" height="30" rx="5" fill="#8b5cf6"/>
+  <text x="590" y="194" text-anchor="middle" class="node-title">Supabase: idea_versions INSERT</text>
+
+  <rect x="530" y="215" width="120" height="30" rx="5" fill="#06b6d4"/>
+  <text x="590" y="234" text-anchor="middle" class="node-title">HTTP: Cohere 임베딩</text>
+
+  <rect x="530" y="255" width="120" height="30" rx="5" fill="#8b5cf6"/>
+  <text x="590" y="274" text-anchor="middle" class="node-title">Supabase: embedding UPDATE</text>
+
+  <line x1="590" y1="125" x2="590" y2="135" stroke="#666" stroke-width="1"/>
+  <line x1="590" y1="165" x2="590" y2="175" stroke="#666" stroke-width="1"/>
+  <line x1="590" y1="205" x2="590" y2="215" stroke="#666" stroke-width="1"/>
+  <line x1="590" y1="245" x2="590" y2="255" stroke="#666" stroke-width="1"/>
+
+  <!-- ============ WF5 (독립 Sub-WF) ============ -->
+  <text x="700" y="85" class="wf-title" fill="#81b29a">WF5: 관계 탐지 (독립 Sub-WF) ★</text>
+
+  <rect x="700" y="95" width="120" height="30" rx="5" fill="#8b5cf6"/>
+  <text x="760" y="114" text-anchor="middle" class="node-title">Supabase: ideas 조회 (90일)</text>
+
+  <rect x="700" y="135" width="80" height="30" rx="5" fill="#3b82f6"/>
+  <text x="740" y="150" text-anchor="middle" class="node-title">IF: 5개 이상 ★</text>
+  <text x="740" y="160" text-anchor="middle" class="node-text-sm">조건1</text>
+
+  <rect x="700" y="175" width="120" height="30" rx="5" fill="#22c55e"/>
+  <text x="760" y="194" text-anchor="middle" class="node-title">AI Agent: DeepSeek 관계탐지</text>
+
+  <rect x="700" y="215" width="100" height="30" rx="5" fill="#3b82f6"/>
+  <text x="750" y="230" text-anchor="middle" class="node-title">IF: 관계 존재 ★</text>
+  <text x="750" y="240" text-anchor="middle" class="node-text-sm">조건2</text>
+
+  <rect x="700" y="255" width="120" height="30" rx="5" fill="#8b5cf6"/>
+  <text x="760" y="274" text-anchor="middle" class="node-title">Supabase: idea_relations INSERT</text>
+
+  <rect x="835" y="255" width="100" height="30" rx="5" fill="#8b5cf6"/>
+  <text x="885" y="274" text-anchor="middle" class="node-title">idea_events INSERT</text>
+
+  <rect x="700" y="295" width="100" height="30" rx="5" fill="#f59e0b"/>
+  <text x="750" y="314" text-anchor="middle" class="node-title">Telegram: 관계 알림</text>
+
+  <line x1="760" y1="125" x2="760" y2="135" stroke="#666" stroke-width="1"/>
+  <line x1="760" y1="165" x2="760" y2="175" stroke="#666" stroke-width="1"/>
+  <line x1="760" y1="205" x2="760" y2="215" stroke="#666" stroke-width="1"/>
+  <line x1="760" y1="245" x2="760" y2="255" stroke="#666" stroke-width="1"/>
+  <line x1="820" y1="270" x2="835" y2="270" stroke="#666" stroke-width="1"/>
+  <line x1="760" y1="285" x2="760" y2="295" stroke="#666" stroke-width="1"/>
+
+  <!-- ============ WF2 ============ -->
+  <text x="960" y="85" class="wf-title" fill="#ef233c">WF2: L2 구조화 확장 (Open WebUI 연동)</text>
+
+  <!-- Webhook A: load -->
+  <text x="960" y="102" font-size="8" fill="#888">Webhook A: 아이디어 로드</text>
+  <rect x="960" y="108" width="120" height="30" rx="5" fill="#ef4444"/>
+  <text x="1020" y="127" text-anchor="middle" class="node-title">Webhook Trigger</text>
+  <text x="1020" y="135" text-anchor="middle" class="node-text-sm">/webhook/idea-load</text>
+
+  <rect x="960" y="148" width="120" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="1020" y="166" text-anchor="middle" class="node-title">Supabase: 아이디어 조회</text>
+
+  <rect x="960" y="186" width="120" height="28" rx="5" fill="#3b82f6"/>
+  <text x="1020" y="204" text-anchor="middle" class="node-title">Code: 컨텍스트 JSON</text>
+
+  <rect x="960" y="224" width="120" height="28" rx="5" fill="#06b6d4"/>
+  <text x="1020" y="242" text-anchor="middle" class="node-title">HTTP: Open WebUI API</text>
+
+  <rect x="960" y="262" width="100" height="28" rx="5" fill="#f59e0b"/>
+  <text x="1010" y="280" text-anchor="middle" class="node-title">Telegram: 세션 준비</text>
+
+  <line x1="1020" y1="138" x2="1020" y2="148" stroke="#666" stroke-width="1"/>
+  <line x1="1020" y1="176" x2="1020" y2="186" stroke="#666" stroke-width="1"/>
+  <line x1="1020" y1="214" x2="1020" y2="224" stroke="#666" stroke-width="1"/>
+  <line x1="1020" y1="252" x2="1020" y2="262" stroke="#666" stroke-width="1"/>
+
+  <!-- Webhook B: save -->
+  <text x="1140" y="102" font-size="8" fill="#888">Webhook B: L2 저장</text>
+  <rect x="1140" y="108" width="120" height="30" rx="5" fill="#ef4444"/>
+  <text x="1200" y="127" text-anchor="middle" class="node-title">Webhook Trigger</text>
+  <text x="1200" y="135" text-anchor="middle" class="node-text-sm">/webhook/idea-save-l2</text>
+
+  <rect x="1140" y="148" width="120" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="1200" y="166" text-anchor="middle" class="node-title">Supabase: contents UPSERT</text>
+
+  <rect x="1140" y="186" width="120" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="1200" y="204" text-anchor="middle" class="node-title">Supabase: ideas UPDATE</text>
+
+  <rect x="1140" y="224" width="120" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="1200" y="242" text-anchor="middle" class="node-title">Supabase: versions INSERT</text>
+
+  <rect x="1270" y="186" width="120" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="1330" y="200" text-anchor="middle" class="node-title">Supabase ★</text>
+  <text x="1330" y="210" text-anchor="middle" class="node-text-sm">idea_events INSERT</text>
+
+  <rect x="1140" y="262" width="120" height="28" rx="5" fill="#ec4899"/>
+  <text x="1200" y="276" text-anchor="middle" class="node-title">Execute Sub-WF ★</text>
+  <text x="1200" y="286" text-anchor="middle" class="node-text-sm">→ WF4 임베딩</text>
+
+  <rect x="1140" y="300" width="120" height="28" rx="5" fill="#f59e0b"/>
+  <text x="1200" y="318" text-anchor="middle" class="node-title">Telegram: 승인 요청</text>
+
+  <line x1="1200" y1="138" x2="1200" y2="148" stroke="#666" stroke-width="1"/>
+  <line x1="1200" y1="176" x2="1200" y2="186" stroke="#666" stroke-width="1"/>
+  <line x1="1200" y1="214" x2="1200" y2="224" stroke="#666" stroke-width="1"/>
+  <line x1="1260" y1="200" x2="1270" y2="200" stroke="#666" stroke-width="1"/>
+  <line x1="1200" y1="252" x2="1200" y2="262" stroke="#666" stroke-width="1"/>
+  <line x1="1200" y1="290" x2="1200" y2="300" stroke="#666" stroke-width="1"/>
+
+  <!-- Open WebUI center -->
+  <rect x="1058" y="300" width="70" height="45" rx="8" fill="#2b2d42" stroke="#ef233c" stroke-opacity="0.5"/>
+  <text x="1093" y="318" text-anchor="middle" class="node-text" fill="#ef233c">Open WebUI</text>
+  <text x="1093" y="330" text-anchor="middle" class="node-text-sm">L2 대화</text>
+  <text x="1093" y="340" text-anchor="middle" class="node-text-sm">모델 전환</text>
+
+  <!-- ============ WF3 ============ -->
+  <text x="30" y="365" class="wf-title" fill="#4ecdc4">WF3: L3 고도화 — 병렬 AI 교차 검토</text>
+
+  <rect x="30" y="378" width="120" height="30" rx="5" fill="#ef4444"/>
+  <text x="90" y="393" text-anchor="middle" class="node-title">Webhook/Telegram</text>
+  <text x="90" y="403" text-anchor="middle" class="node-text-sm">L3 요청 수신</text>
+
+  <rect x="30" y="418" width="120" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="90" y="436" text-anchor="middle" class="node-title">Supabase: 전체 데이터 조회</text>
+
+  <rect x="30" y="456" width="120" height="28" rx="5" fill="#3b82f6"/>
+  <text x="90" y="470" text-anchor="middle" class="node-title">Code Node ★</text>
+  <text x="90" y="480" text-anchor="middle" class="node-text-sm">4개 AI용 프롬프트 생성</text>
+
+  <!-- 4 parallel branches -->
+  <rect x="30" y="500" width="105" height="45" rx="5" fill="#ec4899"/>
+  <text x="82" y="516" text-anchor="middle" class="node-title">DeepSeek Sub-WF</text>
+  <text x="82" y="528" text-anchor="middle" class="node-text-sm">강점·약점·리스크</text>
+  <text x="82" y="540" text-anchor="middle" class="node-text-sm">→ ai_rounds INSERT ★</text>
+
+  <rect x="145" y="500" width="105" height="45" rx="5" fill="#ec4899"/>
+  <text x="197" y="516" text-anchor="middle" class="node-title">GPT-4o Sub-WF</text>
+  <text x="197" y="528" text-anchor="middle" class="node-text-sm">시장적합·실행가능</text>
+  <text x="197" y="540" text-anchor="middle" class="node-text-sm">→ ai_rounds INSERT ★</text>
+
+  <rect x="260" y="500" width="105" height="45" rx="5" fill="#ec4899"/>
+  <text x="312" y="516" text-anchor="middle" class="node-title">Gemini Sub-WF</text>
+  <text x="312" y="528" text-anchor="middle" class="node-text-sm">대안·개선방향</text>
+  <text x="312" y="540" text-anchor="middle" class="node-text-sm">→ ai_rounds INSERT ★</text>
+
+  <rect x="375" y="500" width="105" height="45" rx="5" fill="#ec4899"/>
+  <text x="427" y="516" text-anchor="middle" class="node-title">Cohere RAG Sub-WF</text>
+  <text x="427" y="528" text-anchor="middle" class="node-text-sm">유사 아이디어 검색</text>
+  <text x="427" y="540" text-anchor="middle" class="node-text-sm">→ ai_rounds INSERT ★</text>
+
+  <!-- Merge -->
+  <rect x="170" y="560" width="160" height="28" rx="5" fill="#3b82f6"/>
+  <text x="250" y="578" text-anchor="middle" class="node-title">Merge + Aggregate ★ (v2.2 추가)</text>
+
+  <rect x="170" y="598" width="160" height="28" rx="5" fill="#22c55e"/>
+  <text x="250" y="616" text-anchor="middle" class="node-title">AI Agent: GPT-4o 종합 의견</text>
+
+  <rect x="170" y="636" width="130" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="235" y="654" text-anchor="middle" class="node-title">Supabase: idea_events INSERT ★</text>
+
+  <rect x="30" y="674" width="120" height="28" rx="5" fill="#06b6d4"/>
+  <text x="90" y="692" text-anchor="middle" class="node-title">HTTP: Open WebUI 결과 주입</text>
+
+  <rect x="320" y="674" width="120" height="28" rx="5" fill="#f59e0b"/>
+  <text x="380" y="692" text-anchor="middle" class="node-title">Telegram: L3 완료 알림</text>
+
+  <!-- WF3 arrows -->
+  <line x1="90" y1="408" x2="90" y2="418" stroke="#666" stroke-width="1"/>
+  <line x1="90" y1="446" x2="90" y2="456" stroke="#666" stroke-width="1"/>
+  <line x1="82" y1="484" x2="82" y2="500" stroke="#666" stroke-width="1"/>
+  <line x1="197" y1="484" x2="197" y2="500" stroke="#666" stroke-width="1"/>
+  <line x1="312" y1="484" x2="312" y2="500" stroke="#666" stroke-width="1"/>
+  <line x1="427" y1="484" x2="427" y2="500" stroke="#666" stroke-width="1"/>
+  <line x1="82" y1="545" x2="170" y2="574" stroke="#666" stroke-width="1"/>
+  <line x1="197" y1="545" x2="250" y2="560" stroke="#666" stroke-width="1"/>
+  <line x1="312" y1="545" x2="250" y2="560" stroke="#666" stroke-width="1"/>
+  <line x1="427" y1="545" x2="330" y2="574" stroke="#666" stroke-width="1"/>
+  <line x1="250" y1="588" x2="250" y2="598" stroke="#666" stroke-width="1"/>
+  <line x1="250" y1="626" x2="250" y2="636" stroke="#666" stroke-width="1"/>
+  <line x1="170" y1="664" x2="90" y2="674" stroke="#666" stroke-width="1"/>
+  <line x1="300" y1="664" x2="380" y2="674" stroke="#666" stroke-width="1"/>
+
+  <!-- ============ WF6 + WF7 ============ -->
+  <text x="530" y="365" class="wf-title" fill="#f59e0b">WF6: 브리프 생성 | WF7: Open Loop Tracking</text>
+
+  <!-- WF6 -->
+  <rect x="530" y="378" width="110" height="30" rx="5" fill="#ef4444"/>
+  <text x="585" y="393" text-anchor="middle" class="node-title">Telegram Trigger</text>
+  <text x="585" y="403" text-anchor="middle" class="node-text-sm">"브리프:" 감지</text>
+
+  <rect x="530" y="418" width="110" height="28" rx="5" fill="#3b82f6"/>
+  <text x="585" y="436" text-anchor="middle" class="node-title">Code: UUID/키워드 판단</text>
+
+  <rect x="530" y="458" width="70" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="565" y="476" text-anchor="middle" class="node-title">Supabase</text>
+  <text x="565" y="483" text-anchor="middle" class="node-text-sm">조회</text>
+
+  <rect x="610" y="458" width="80" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="650" y="473" text-anchor="middle" class="node-title">Supabase Func</text>
+  <text x="650" y="483" text-anchor="middle" class="node-text-sm">semantic search</text>
+
+  <rect x="530" y="498" width="110" height="28" rx="5" fill="#22c55e"/>
+  <text x="585" y="516" text-anchor="middle" class="node-title">AI Agent: gpt-4o-mini 브리프</text>
+
+  <rect x="530" y="538" width="110" height="28" rx="5" fill="#f59e0b"/>
+  <text x="585" y="556" text-anchor="middle" class="node-title">Telegram: 브리프 + 딥링크 ★</text>
+
+  <rect x="530" y="578" width="110" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="585" y="596" text-anchor="middle" class="node-title">idea_events INSERT ★</text>
+
+  <line x1="585" y1="408" x2="585" y2="418" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="446" x2="565" y2="458" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="446" x2="650" y2="458" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="486" x2="585" y2="498" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="526" x2="585" y2="538" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="566" x2="585" y2="578" stroke="#666" stroke-width="1"/>
+
+  <!-- WF7 -->
+  <rect x="720" y="378" width="110" height="30" rx="5" fill="#ef4444"/>
+  <text x="775" y="393" text-anchor="middle" class="node-title">Telegram Trigger</text>
+  <text x="775" y="403" text-anchor="middle" class="node-text-sm">"열린고리"</text>
+
+  <rect x="720" y="418" width="110" height="28" rx="5" fill="#8b5cf6"/>
+  <text x="775" y="436" text-anchor="middle" class="node-title">Supabase Execute</text>
+  <text x="775" y="443" text-anchor="middle" class="node-text-sm">미완료 조회</text>
+
+  <rect x="720" y="458" width="110" height="28" rx="5" fill="#3b82f6"/>
+  <text x="775" y="476" text-anchor="middle" class="node-title">Code: 긴급도 점수 계산</text>
+
+  <rect x="720" y="498" width="110" height="28" rx="5" fill="#3b82f6"/>
+  <text x="775" y="516" text-anchor="middle" class="node-title">Code: 메시지 포맷팅 ★</text>
+
+  <rect x="720" y="538" width="110" height="28" rx="5" fill="#f59e0b"/>
+  <text x="775" y="556" text-anchor="middle" class="node-title">Telegram: 결과 전송</text>
+
+  <line x1="775" y1="408" x2="775" y2="418" stroke="#666" stroke-width="1"/>
+  <line x1="775" y1="446" x2="775" y2="458" stroke="#666" stroke-width="1"/>
+  <line x1="775" y1="486" x2="775" y2="498" stroke="#666" stroke-width="1"/>
+  <line x1="775" y1="526" x2="775" y2="538" stroke="#666" stroke-width="1"/>
+
+  <!-- ============ WF9 ============ -->
+  <text x="960" y="365" class="wf-title" fill="#f59e0b">WF9: Dream Cycle — 매주 월요일 08:00</text>
+
+  <rect x="960" y="378" width="120" height="30" rx="5" fill="#ef4444"/>
+  <text x="1020" y="397" text-anchor="middle" class="node-title">Schedule Trigger</text>
+
+  <rect x="960" y="418" width="120" height="28" rx="5" fill="#3b82f6"/>
+  <text x="1020" y="436" text-anchor="middle" class="node-title">Split In Batches (6개)</text>
+
+  <!-- BQ boxes -->
+  <rect x="900" y="460" width="50" height="35" rx="4" fill="#8b5cf6"/>
+  <text x="925" y="475" text-anchor="middle" class="node-text-sm" fill="#fff">BQ1</text>
+  <text x="925" y="488" text-anchor="middle" class="node-text-sm">inbox 7일</text>
+
+  <rect x="955" y="460" width="50" height="35" rx="4" fill="#8b5cf6"/>
+  <text x="980" y="475" text-anchor="middle" class="node-text-sm" fill="#fff">BQ2</text>
+  <text x="980" y="488" text-anchor="middle" class="node-text-sm">L1 14일</text>
+
+  <rect x="1010" y="460" width="50" height="35" rx="4" fill="#8b5cf6"/>
+  <text x="1035" y="475" text-anchor="middle" class="node-text-sm" fill="#fff">BQ3</text>
+  <text x="1035" y="488" text-anchor="middle" class="node-text-sm">3회 미승인</text>
+
+  <rect x="1065" y="460" width="50" height="35" rx="4" fill="#8b5cf6"/>
+  <text x="1090" y="475" text-anchor="middle" class="node-text-sm" fill="#fff">BQ4</text>
+  <text x="1090" y="488" text-anchor="middle" class="node-text-sm">중복탐지</text>
+
+  <rect x="1120" y="460" width="50" height="35" rx="4" fill="#8b5cf6"/>
+  <text x="1145" y="475" text-anchor="middle" class="node-text-sm" fill="#fff">BQ5</text>
+  <text x="1145" y="488" text-anchor="middle" class="node-text-sm">10회 압축</text>
+
+  <rect x="1175" y="460" width="50" height="35" rx="4" fill="#8b5cf6"/>
+  <text x="1200" y="475" text-anchor="middle" class="node-text-sm" fill="#fff">BQ6</text>
+  <text x="1200" y="488" text-anchor="middle" class="node-text-sm">주간브리핑</text>
+
+  <!-- BQ IF nodes -->
+  <rect x="900" y="505" width="50" height="20" rx="3" fill="#3b82f6" fill-opacity="0.7"/>
+  <text x="925" y="518" text-anchor="middle" class="node-text-sm" fill="#fff">IF</text>
+  <rect x="955" y="505" width="50" height="20" rx="3" fill="#3b82f6" fill-opacity="0.7"/>
+  <text x="980" y="518" text-anchor="middle" class="node-text-sm" fill="#fff">IF</text>
+  <rect x="1010" y="505" width="50" height="20" rx="3" fill="#3b82f6" fill-opacity="0.7"/>
+  <text x="1035" y="518" text-anchor="middle" class="node-text-sm" fill="#fff">IF</text>
+  <rect x="1065" y="505" width="50" height="20" rx="3" fill="#3b82f6" fill-opacity="0.7"/>
+  <text x="1090" y="518" text-anchor="middle" class="node-text-sm" fill="#fff">IF</text>
+  <rect x="1120" y="505" width="50" height="20" rx="3" fill="#3b82f6" fill-opacity="0.7"/>
+  <text x="1145" y="518" text-anchor="middle" class="node-text-sm" fill="#fff">IF</text>
+  <rect x="1175" y="505" width="50" height="20" rx="3" fill="#3b82f6" fill-opacity="0.7"/>
+  <text x="1200" y="518" text-anchor="middle" class="node-text-sm" fill="#fff">IF</text>
+
+  <!-- AI Agents for BQ4, BQ6 -->
+  <rect x="1065" y="535" width="50" height="25" rx="4" fill="#22c55e"/>
+  <text x="1090" y="551" text-anchor="middle" class="node-text-sm" fill="#fff">AI Agent</text>
+
+  <rect x="1175" y="535" width="70" height="25" rx="4" fill="#22c55e"/>
+  <text x="1210" y="551" text-anchor="middle" class="node-text-sm" fill="#fff">AI Agent 브리핑</text>
+
+  <!-- Output -->
+  <rect x="960" y="575" width="110" height="28" rx="5" fill="#f59e0b"/>
+  <text x="1015" y="593" text-anchor="middle" class="node-title">Telegram</text>
+
+  <rect x="1100" y="575" width="120" height="28" rx="5" fill="#f59e0b"/>
+  <text x="1160" y="593" text-anchor="middle" class="node-title">Telegram + Notion</text>
+
+  <line x1="1020" y1="408" x2="1020" y2="418" stroke="#666" stroke-width="1"/>
+  <line x1="1020" y1="446" x2="925" y2="460" stroke="#666" stroke-width="0.8"/>
+  <line x1="1020" y1="446" x2="1200" y2="460" stroke="#666" stroke-width="0.8"/>
+  <line x1="1090" y1="525" x2="1090" y2="535" stroke="#666" stroke-width="0.8"/>
+  <line x1="1200" y1="525" x2="1200" y2="535" stroke="#666" stroke-width="0.8"/>
+  <line x1="1015" y1="525" x2="1015" y2="575" stroke="#666" stroke-width="0.8"/>
+  <line x1="1210" y1="560" x2="1160" y2="575" stroke="#666" stroke-width="0.8"/>
+
+  <!-- ============ WF8 ============ -->
+  <text x="530" y="640" class="wf-title" fill="#f59e0b">WF8: Passive Intake — 자동 아이디어 캡처</text>
+
+  <!-- WF8-A: Telegram -->
+  <text x="530" y="660" font-size="8" fill="#888">A. 에이전트 보고서</text>
+  <rect x="530" y="668" width="110" height="30" rx="5" fill="#ef4444"/>
+  <text x="585" y="683" text-anchor="middle" class="node-title">Telegram Trigger</text>
+  <text x="585" y="693" text-anchor="middle" class="node-text-sm">"💡" / "인사이트:" 감지</text>
+
+  <rect x="530" y="708" width="70" height="25" rx="5" fill="#3b82f6"/>
+  <text x="565" y="724" text-anchor="middle" class="node-title">IF: 필터</text>
+
+  <rect x="530" y="743" width="110" height="25" rx="5" fill="#22c55e"/>
+  <text x="585" y="759" text-anchor="middle" class="node-title">AI Agent: 후보 추출</text>
+
+  <rect x="530" y="778" width="80" height="25" rx="5" fill="#3b82f6"/>
+  <text x="570" y="794" text-anchor="middle" class="node-title">IF: idea != null</text>
+
+  <rect x="530" y="813" width="110" height="25" rx="5" fill="#8b5cf6"/>
+  <text x="585" y="829" text-anchor="middle" class="node-title">Supabase: ideas INSERT</text>
+
+  <rect x="530" y="848" width="110" height="25" rx="5" fill="#8b5cf6"/>
+  <text x="585" y="864" text-anchor="middle" class="node-title">idea_events INSERT ★</text>
+
+  <rect x="530" y="883" width="110" height="25" rx="5" fill="#f59e0b"/>
+  <text x="585" y="899" text-anchor="middle" class="node-title">Telegram: 캡처 알림</text>
+
+  <line x1="585" y1="698" x2="565" y2="708" stroke="#666" stroke-width="1"/>
+  <line x1="565" y1="733" x2="565" y2="743" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="768" x2="570" y2="778" stroke="#666" stroke-width="1"/>
+  <line x1="570" y1="803" x2="585" y2="813" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="838" x2="585" y2="848" stroke="#666" stroke-width="1"/>
+  <line x1="585" y1="873" x2="585" y2="883" stroke="#666" stroke-width="1"/>
+
+  <!-- WF8-B: Gmail -->
+  <text x="720" y="660" font-size="8" fill="#888">B. Gmail</text>
+  <rect x="720" y="668" width="110" height="30" rx="5" fill="#ef4444"/>
+  <text x="775" y="683" text-anchor="middle" class="node-title">Gmail Trigger</text>
+  <text x="775" y="693" text-anchor="middle" class="node-text-sm">신뢰 발신자</text>
+
+  <rect x="720" y="708" width="70" height="25" rx="5" fill="#3b82f6"/>
+  <text x="755" y="724" text-anchor="middle" class="node-title">IF: 필터</text>
+
+  <rect x="720" y="743" width="110" height="25" rx="5" fill="#22c55e"/>
+  <text x="775" y="759" text-anchor="middle" class="node-title">AI Agent: 후보 추출</text>
+
+  <rect x="720" y="778" width="80" height="25" rx="5" fill="#3b82f6"/>
+  <text x="760" y="794" text-anchor="middle" class="node-title">IF: idea != null</text>
+
+  <rect x="720" y="813" width="110" height="25" rx="5" fill="#8b5cf6"/>
+  <text x="775" y="829" text-anchor="middle" class="node-title">Supabase: ideas INSERT</text>
+
+  <rect x="720" y="848" width="110" height="25" rx="5" fill="#8b5cf6"/>
+  <text x="775" y="864" text-anchor="middle" class="node-title">idea_events INSERT ★</text>
+
+  <rect x="720" y="883" width="110" height="25" rx="5" fill="#f59e0b"/>
+  <text x="775" y="899" text-anchor="middle" class="node-title">Telegram: 캡처 알림</text>
+
+  <line x1="775" y1="698" x2="755" y2="708" stroke="#666" stroke-width="1"/>
+  <line x1="755" y1="733" x2="755" y2="743" stroke="#666" stroke-width="1"/>
+  <line x1="775" y1="768" x2="760" y2="778" stroke="#666" stroke-width="1"/>
+  <line x1="760" y1="803" x2="775" y2="813" stroke="#666" stroke-width="1"/>
+  <line x1="775" y1="838" x2="775" y2="848" stroke="#666" stroke-width="1"/>
+  <line x1="775" y1="873" x2="775" y2="883" stroke="#666" stroke-width="1"/>
+
+  <!-- ============ DB TABLES ============ -->
+  <text x="700" y="950" text-anchor="middle" class="sect-title">데이터베이스 레이어 (Supabase PostgreSQL + pgvector) → 출력 채널</text>
+
+  <!-- Table boxes -->
+  <rect x="30" y="970" width="140" height="55" rx="5" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.4"/>
+  <text x="100" y="988" text-anchor="middle" class="table-label">ideas</text>
+  <text x="100" y="1001" text-anchor="middle" class="table-detail">id, title, status, level</text>
+  <text x="100" y="1013" text-anchor="middle" class="table-detail">embedding, confidence</text>
+
+  <rect x="190" y="970" width="150" height="55" rx="5" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.4"/>
+  <text x="265" y="988" text-anchor="middle" class="table-label">idea_contents</text>
+  <text x="265" y="1001" text-anchor="middle" class="table-detail">problem, target, value, solution</text>
+  <text x="265" y="1013" text-anchor="middle" class="table-detail">elaborated_via, model_used</text>
+
+  <rect x="360" y="970" width="140" height="55" rx="5" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.4"/>
+  <text x="430" y="988" text-anchor="middle" class="table-label">idea_versions</text>
+  <text x="430" y="1001" text-anchor="middle" class="table-detail">version_no, content_snapshot</text>
+  <text x="430" y="1013" text-anchor="middle" class="table-detail">interface_used (append-only)</text>
+
+  <rect x="520" y="970" width="130" height="55" rx="5" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.4"/>
+  <text x="585" y="988" text-anchor="middle" class="table-label">idea_events</text>
+  <text x="585" y="1001" text-anchor="middle" class="table-detail">event_type, from/to_status</text>
+  <text x="585" y="1013" text-anchor="middle" class="table-detail">actor, interface</text>
+
+  <rect x="670" y="970" width="130" height="55" rx="5" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.4"/>
+  <text x="735" y="988" text-anchor="middle" class="table-label">idea_ai_rounds</text>
+  <text x="735" y="1001" text-anchor="middle" class="table-detail">ai_source, prompt, response</text>
+  <text x="735" y="1013" text-anchor="middle" class="table-detail">interface (append-only)</text>
+
+  <rect x="820" y="970" width="140" height="55" rx="5" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.4"/>
+  <text x="890" y="988" text-anchor="middle" class="table-label">idea_relations</text>
+  <text x="890" y="1001" text-anchor="middle" class="table-detail">from/to_idea_id, type</text>
+  <text x="890" y="1013" text-anchor="middle" class="table-detail">note, created_by</text>
+
+  <rect x="120" y="1040" width="160" height="45" rx="5" fill="#3c1642" stroke="#06b6d4" stroke-opacity="0.4"/>
+  <text x="200" y="1058" text-anchor="middle" class="table-label">pgvector</text>
+  <text x="200" y="1073" text-anchor="middle" class="table-detail">Cohere embed-multilingual v3.0 (1024dim)</text>
+
+  <rect x="340" y="1040" width="160" height="45" rx="5" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.4"/>
+  <text x="420" y="1058" text-anchor="middle" class="table-label">idea_decision_log</text>
+  <text x="420" y="1073" text-anchor="middle" class="table-detail">decision, rationale, outcome</text>
+
+  <!-- Output channels -->
+  <rect x="50" y="1110" width="100" height="35" rx="5" fill="#f59e0b"/>
+  <text x="100" y="1128" text-anchor="middle" class="ch-label">Telegram</text>
+  <text x="100" y="1140" text-anchor="middle" class="ch-detail">알림·승인</text>
+
+  <rect x="170" y="1110" width="100" height="35" rx="5" fill="#f59e0b"/>
+  <text x="220" y="1128" text-anchor="middle" class="ch-label">Notion</text>
+  <text x="220" y="1140" text-anchor="middle" class="ch-detail">대시보드·브리핑</text>
+
+  <rect x="290" y="1110" width="110" height="35" rx="5" fill="#f59e0b"/>
+  <text x="345" y="1128" text-anchor="middle" class="ch-label">Google Workspace</text>
+  <text x="345" y="1140" text-anchor="middle" class="ch-detail">문서 연동</text>
+
+  <rect x="420" y="1110" width="100" height="35" rx="5" fill="#2b2d42" stroke="#ef233c" stroke-opacity="0.5"/>
+  <text x="470" y="1128" text-anchor="middle" class="ch-label" fill="#ef233c">Open WebUI</text>
+  <text x="470" y="1140" text-anchor="middle" class="ch-detail">L2/L3 결과주입</text>
+
+  <rect x="540" y="1110" width="100" height="35" rx="5" fill="#f59e0b" fill-opacity="0.6"/>
+  <text x="590" y="1128" text-anchor="middle" class="ch-label">GitHub</text>
+  <text x="590" y="1140" text-anchor="middle" class="ch-detail">md 백업</text>
+</svg>

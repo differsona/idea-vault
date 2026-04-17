@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" width="1400" height="1100">
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans CJK KR', 'Noto Sans CJK JP', sans-serif; }
+      .title { font-size: 22px; font-weight: bold; fill: #ffffff; }
+      .subtitle { font-size: 11px; fill: #999999; }
+      .section-label { font-size: 12px; font-weight: bold; }
+      .box-title { font-size: 10px; font-weight: bold; fill: #e0e0e0; }
+      .box-text { font-size: 8.5px; fill: #cccccc; }
+      .box-text-sm { font-size: 7.5px; fill: #aaaaaa; }
+      .label { font-size: 7.5px; fill: #888888; }
+      .legend-text { font-size: 8px; fill: #cccccc; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#666666"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#81b29a"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#ef233c"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d4a373"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#9b5de5"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1100" fill="#16161e"/>
+
+  <!-- Title -->
+  <text x="700" y="35" text-anchor="middle" class="title">아이디어 워크플로우 시스템 — 전체 흐름도 (v2.2)</text>
+  <text x="700" y="52" text-anchor="middle" class="subtitle">v2.2 정합성 점검 반영 — Telegram(알림·승인) + Open WebUI(심화작업)</text>
+
+  <!-- ============ INPUT LAYER ============ -->
+  <rect x="20" y="65" width="1360" height="95" rx="8" fill="#2d6a4f" fill-opacity="0.08" stroke="#52b788" stroke-opacity="0.3"/>
+  <text x="40" y="82" class="section-label" fill="#52b788">INPUT LAYER</text>
+
+  <!-- Gmail -->
+  <rect x="50" y="95" width="180" height="50" rx="6" fill="#2d6a4f" stroke="#52b788" stroke-opacity="0.6"/>
+  <text x="140" y="116" text-anchor="middle" class="box-title">Gmail</text>
+  <text x="140" y="130" text-anchor="middle" class="box-text">메일 수신</text>
+
+  <!-- OpenClaw -->
+  <rect x="270" y="95" width="200" height="50" rx="6" fill="#2d6a4f" stroke="#52b788" stroke-opacity="0.6"/>
+  <text x="370" y="116" text-anchor="middle" class="box-title">OpenClaw</text>
+  <text x="370" y="130" text-anchor="middle" class="box-text">에이전트 출력</text>
+
+  <!-- Open WebUI (INPUT) -->
+  <rect x="520" y="95" width="220" height="50" rx="6" fill="#2b2d42" stroke="#ef233c" stroke-opacity="0.7"/>
+  <text x="630" y="116" text-anchor="middle" class="box-title">Open WebUI (v2.2 추가)</text>
+  <text x="630" y="130" text-anchor="middle" class="box-text">심화 작업 (L2/L3)</text>
+
+  <!-- Telegram (INPUT) -->
+  <rect x="790" y="95" width="200" height="50" rx="6" fill="#2d6a4f" stroke="#52b788" stroke-opacity="0.6"/>
+  <text x="890" y="116" text-anchor="middle" class="box-title">Telegram</text>
+  <text x="890" y="130" text-anchor="middle" class="box-text">빠른 포착 · 승인</text>
+
+  <!-- ============ WORKFLOW LAYER ============ -->
+  <text x="700" y="185" text-anchor="middle" font-size="13" font-weight="bold" fill="#666666">n8n WORKFLOW LAYER (Hostinger KVM2)</text>
+
+  <!-- WF1 Section -->
+  <rect x="770" y="200" width="610" height="135" rx="8" fill="#5fa8d3" fill-opacity="0.06" stroke="#5fa8d3" stroke-opacity="0.2"/>
+  <text x="790" y="218" class="section-label" fill="#5fa8d3">L1 — 단순 수집 (Telegram)</text>
+
+  <rect x="790" y="228" width="290" height="90" rx="6" fill="#1b4965" stroke="#5fa8d3" stroke-opacity="0.6"/>
+  <text x="935" y="248" text-anchor="middle" class="box-title">WF1: intake_l1_telegram</text>
+  <text x="935" y="263" text-anchor="middle" class="box-text">IF(텍스트확인) → Switch(명령어 분기)</text>
+  <text x="935" y="278" text-anchor="middle" class="box-text">DeepSeek 자동 분류</text>
+  <text x="935" y="293" text-anchor="middle" class="box-text">제목·요약·태그·confidence</text>
+  <text x="935" y="308" text-anchor="middle" class="box-text-sm">딥링크 URL 생성 → Telegram 응답</text>
+
+  <rect x="1100" y="238" width="160" height="70" rx="6" fill="#1b4965" stroke="#888888" stroke-opacity="0.4"/>
+  <text x="1180" y="258" text-anchor="middle" class="box-title">Code Node</text>
+  <text x="1180" y="273" text-anchor="middle" class="box-text">UUID 생성</text>
+  <text x="1180" y="288" text-anchor="middle" class="box-text">딥링크 URL</text>
+
+  <!-- WF4/WF5 Sub-WF Section -->
+  <rect x="770" y="350" width="610" height="115" rx="8" fill="#81b29a" fill-opacity="0.06" stroke="#81b29a" stroke-opacity="0.2"/>
+  <text x="790" y="368" class="section-label" fill="#81b29a">독립 Sub-Workflow (WF1/WF2/WF3에서 호출)</text>
+
+  <rect x="790" y="378" width="280" height="72" rx="6" fill="#3d405b" stroke="#81b29a" stroke-opacity="0.6"/>
+  <text x="930" y="396" text-anchor="middle" class="box-title">WF5: 관계 탐지 (Sub-WF)</text>
+  <text x="930" y="410" text-anchor="middle" class="box-text">IF(5개↑) → AI Agent(DeepSeek)</text>
+  <text x="930" y="424" text-anchor="middle" class="box-text">IF(관계↑) → idea_relations INSERT</text>
+  <text x="930" y="438" text-anchor="middle" class="box-text-sm">idea_events INSERT → Telegram 알림</text>
+
+  <rect x="1090" y="378" width="280" height="72" rx="6" fill="#3d405b" stroke="#81b29a" stroke-opacity="0.6"/>
+  <text x="1230" y="396" text-anchor="middle" class="box-title">WF4: 임베딩 저장 (Sub-WF)</text>
+  <text x="1230" y="410" text-anchor="middle" class="box-text">Cohere embed-multilingual</text>
+  <text x="1230" y="424" text-anchor="middle" class="box-text">idea_versions INSERT</text>
+  <text x="1230" y="438" text-anchor="middle" class="box-text-sm">ideas.embedding UPDATE(pgvector)</text>
+
+  <!-- WF1 → WF5/WF4 arrows -->
+  <line x1="900" y1="318" x2="900" y2="378" stroke="#81b29a" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+  <line x1="1180" y1="308" x2="1230" y2="378" stroke="#81b29a" stroke-width="1.2" marker-end="url(#arrow-green)"/>
+
+  <!-- Telegram → WF1 arrow -->
+  <line x1="890" y1="145" x2="890" y2="228" stroke="#52b788" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============ BACKGROUND WFs ============ -->
+  <rect x="20" y="200" width="720" height="135" rx="8" fill="#f77f00" fill-opacity="0.04" stroke="#f77f00" stroke-opacity="0.15"/>
+  <text x="40" y="218" class="section-label" fill="#f77f00">자동화 백그라운드</text>
+
+  <rect x="40" y="228" width="200" height="90" rx="6" fill="#1b4965" stroke="#f77f00" stroke-opacity="0.6"/>
+  <text x="140" y="248" text-anchor="middle" class="box-title">WF9: Dream Cycle</text>
+  <text x="140" y="263" text-anchor="middle" class="box-text">매주 월요일 08:00</text>
+  <text x="140" y="278" text-anchor="middle" class="box-text">Split In Batches</text>
+  <text x="140" y="293" text-anchor="middle" class="box-text">6가지 점검 (BQ1~6)</text>
+  <text x="140" y="308" text-anchor="middle" class="box-text-sm">AI Agent(BQ4,BQ6)</text>
+
+  <rect x="260" y="228" width="160" height="90" rx="6" fill="#1b4965" stroke="#f77f00" stroke-opacity="0.6"/>
+  <text x="340" y="248" text-anchor="middle" class="box-title">WF8: Passive Intake</text>
+  <text x="340" y="263" text-anchor="middle" class="box-text">Gmail·에이전트</text>
+  <text x="340" y="278" text-anchor="middle" class="box-text">자동 캡처</text>
+  <text x="340" y="293" text-anchor="middle" class="box-text">IF → AI → IF</text>
+  <text x="340" y="308" text-anchor="middle" class="box-text-sm">idea_events INSERT</text>
+
+  <rect x="440" y="228" width="140" height="90" rx="6" fill="#1b4965" stroke="#f77f00" stroke-opacity="0.6"/>
+  <text x="510" y="248" text-anchor="middle" class="box-title">WF7: Open Loop</text>
+  <text x="510" y="263" text-anchor="middle" class="box-text">열린고리 명령</text>
+  <text x="510" y="278" text-anchor="middle" class="box-text">긴급도 점수 계산</text>
+  <text x="510" y="293" text-anchor="middle" class="box-text">Code(계산)</text>
+  <text x="510" y="308" text-anchor="middle" class="box-text-sm">Code(포맷팅)</text>
+
+  <rect x="600" y="228" width="130" height="90" rx="6" fill="#1b4965" stroke="#888888" stroke-opacity="0.4"/>
+  <text x="665" y="248" text-anchor="middle" class="box-title">WF6: 브리프 생성</text>
+  <text x="665" y="263" text-anchor="middle" class="box-text">브리프(키워드)</text>
+  <text x="665" y="278" text-anchor="middle" class="box-text">gpt-4o-mini</text>
+  <text x="665" y="293" text-anchor="middle" class="box-text">Open WebUI 링크</text>
+  <text x="665" y="308" text-anchor="middle" class="box-text-sm">idea_events INSERT</text>
+
+  <!-- Gmail/OpenClaw → WF8 arrows -->
+  <line x1="140" y1="145" x2="310" y2="228" stroke="#f77f00" stroke-width="1" stroke-opacity="0.6" marker-end="url(#arrow-orange)"/>
+  <line x1="370" y1="145" x2="345" y2="228" stroke="#f77f00" stroke-width="1" stroke-opacity="0.6" marker-end="url(#arrow-orange)"/>
+
+  <!-- ============ OUTPUT LAYER ============ -->
+  <rect x="20" y="480" width="400" height="180" rx="8" fill="#d4a373" fill-opacity="0.06" stroke="#d4a373" stroke-opacity="0.2"/>
+  <text x="40" y="498" class="section-label" fill="#d4a373">OUTPUT LAYER</text>
+
+  <rect x="40" y="510" width="170" height="65" rx="6" fill="#4a3728" stroke="#d4a373" stroke-opacity="0.6"/>
+  <text x="125" y="530" text-anchor="middle" class="box-title">Telegram</text>
+  <text x="125" y="545" text-anchor="middle" class="box-text">알림 · 승인 요청</text>
+  <text x="125" y="560" text-anchor="middle" class="box-text">딥링크 전송</text>
+
+  <rect x="230" y="510" width="80" height="50" rx="6" fill="#4a3728" stroke="#d4a373" stroke-opacity="0.5"/>
+  <text x="270" y="533" text-anchor="middle" class="box-text">Notion</text>
+  <text x="270" y="548" text-anchor="middle" class="box-text-sm">브리핑</text>
+
+  <rect x="325" y="510" width="80" height="50" rx="6" fill="#4a3728" stroke="#d4a373" stroke-opacity="0.5"/>
+  <text x="365" y="533" text-anchor="middle" class="box-text">Google WS</text>
+
+  <rect x="40" y="590" width="80" height="40" rx="6" fill="#4a3728" stroke="#d4a373" stroke-opacity="0.4"/>
+  <text x="80" y="614" text-anchor="middle" class="box-text-sm">GitHub</text>
+
+  <rect x="135" y="590" width="100" height="40" rx="6" fill="#2b2d42" stroke="#ef233c" stroke-opacity="0.4"/>
+  <text x="185" y="608" text-anchor="middle" class="box-text-sm">Open WebUI</text>
+  <text x="185" y="620" text-anchor="middle" class="box-text-sm">(결과 주입)</text>
+
+  <!-- BG WFs → Output arrows -->
+  <line x1="140" y1="318" x2="125" y2="510" stroke="#d4a373" stroke-width="1" marker-end="url(#arrow-orange)"/>
+  <line x1="340" y1="318" x2="125" y2="510" stroke="#d4a373" stroke-width="0.8" stroke-opacity="0.5" marker-end="url(#arrow-orange)"/>
+
+  <!-- Approval box -->
+  <rect x="440" y="500" width="160" height="65" rx="6" fill="#264653" stroke="#2a9d8f" stroke-opacity="0.7"/>
+  <text x="520" y="522" text-anchor="middle" class="box-title" fill="#2a9d8f">승인 (Telegram)</text>
+  <text x="520" y="537" text-anchor="middle" class="box-text">승인: {id}</text>
+  <text x="520" y="552" text-anchor="middle" class="box-text-sm">→ approved / finalized</text>
+
+  <!-- ============ L2 BLOCK ============ -->
+  <rect x="440" y="350" width="310" height="130" rx="8" fill="#ef233c" fill-opacity="0.04" stroke="#ef233c" stroke-opacity="0.15"/>
+  <text x="460" y="368" class="section-label" fill="#ef233c">L2 — 구조화 확장</text>
+
+  <rect x="460" y="378" width="270" height="30" rx="5" fill="#2b2d42" stroke="#ef233c" stroke-opacity="0.5"/>
+  <text x="595" y="398" text-anchor="middle" class="box-text">딥링크 클릭 → Open WebUI 세션 로드</text>
+
+  <rect x="460" y="415" width="270" height="30" rx="5" fill="#2b2d42" stroke="#ef233c" stroke-opacity="0.5"/>
+  <text x="595" y="435" text-anchor="middle" class="box-text">Open WebUI: 문제·가치·대상·리스크 AI 대화</text>
+
+  <rect x="460" y="448" width="270" height="28" rx="5" fill="#1b4965" stroke="#5fa8d3" stroke-opacity="0.5"/>
+  <text x="595" y="466" text-anchor="middle" class="box-text">WF2: Webhook → Supabase 저장 → WF4 호출</text>
+
+  <!-- Open WebUI INPUT → L2 arrow -->
+  <path d="M630,145 L630,170 L595,170 L595,378" fill="none" stroke="#ef233c" stroke-width="1.2" stroke-opacity="0.5" marker-end="url(#arrow-red)"/>
+
+  <!-- WF1 → L2 deeplink arrow -->
+  <path d="M790,280 L750,280 L750,395 L730,395" fill="none" stroke="#ef233c" stroke-width="1" stroke-opacity="0.5" marker-end="url(#arrow-red)"/>
+  <text x="760" y="345" class="label" fill="#ef233c">딥링크</text>
+
+  <!-- L2 → Telegram output (L2 완료 알림) -->
+  <path d="M460,462 L350,462 L350,490 L125,490 L125,510" fill="none" stroke="#d4a373" stroke-width="1" marker-end="url(#arrow-orange)"/>
+  <text x="280" y="480" class="label">L2 완료 알림</text>
+
+  <!-- L2 → WF4 (embedding update) -->
+  <path d="M730,462 L760,462 L760,410 L1090,410" fill="none" stroke="#81b29a" stroke-width="1" stroke-dasharray="4" marker-end="url(#arrow-green)"/>
+  <text x="900" y="402" class="label" fill="#81b29a">WF4 호출</text>
+
+  <!-- ============ L3 BLOCK ============ -->
+  <rect x="440" y="600" width="530" height="140" rx="8" fill="#4ecdc4" fill-opacity="0.04" stroke="#4ecdc4" stroke-opacity="0.15"/>
+  <text x="460" y="618" class="section-label" fill="#4ecdc4">L3 — 고도화 검토 (Open WebUI)</text>
+
+  <rect x="460" y="628" width="165" height="95" rx="6" fill="#1b4965" stroke="#5fa8d3" stroke-opacity="0.6"/>
+  <text x="542" y="648" text-anchor="middle" class="box-title">WF3: refine_l3</text>
+  <text x="542" y="663" text-anchor="middle" class="box-text">4개 AI 병렬 검토</text>
+  <text x="542" y="678" text-anchor="middle" class="box-text">Merge + Aggregate</text>
+  <text x="542" y="693" text-anchor="middle" class="box-text">GPT-4o 종합 의견</text>
+  <text x="542" y="708" text-anchor="middle" class="box-text-sm">idea_events INSERT</text>
+
+  <rect x="640" y="635" width="75" height="55" rx="5" fill="#1a535c" stroke="#4ecdc4" stroke-opacity="0.5"/>
+  <text x="677" y="653" text-anchor="middle" class="box-text-sm" fill="#4ecdc4">DeepSeek</text>
+  <text x="677" y="665" text-anchor="middle" class="box-text-sm">강점·약점</text>
+  <text x="677" y="677" text-anchor="middle" class="box-text-sm">리스크</text>
+
+  <rect x="720" y="635" width="75" height="55" rx="5" fill="#1a535c" stroke="#4ecdc4" stroke-opacity="0.5"/>
+  <text x="757" y="653" text-anchor="middle" class="box-text-sm" fill="#4ecdc4">GPT-4o</text>
+  <text x="757" y="665" text-anchor="middle" class="box-text-sm">시장적합</text>
+  <text x="757" y="677" text-anchor="middle" class="box-text-sm">실행가능</text>
+
+  <rect x="800" y="635" width="75" height="55" rx="5" fill="#1a535c" stroke="#4ecdc4" stroke-opacity="0.5"/>
+  <text x="837" y="653" text-anchor="middle" class="box-text-sm" fill="#4ecdc4">Gemini</text>
+  <text x="837" y="665" text-anchor="middle" class="box-text-sm">대안·개선</text>
+  <text x="837" y="677" text-anchor="middle" class="box-text-sm">방향</text>
+
+  <rect x="880" y="635" width="75" height="55" rx="5" fill="#1a535c" stroke="#4ecdc4" stroke-opacity="0.5"/>
+  <text x="917" y="653" text-anchor="middle" class="box-text-sm" fill="#4ecdc4">Cohere</text>
+  <text x="917" y="665" text-anchor="middle" class="box-text-sm">RAG 유사</text>
+  <text x="917" y="677" text-anchor="middle" class="box-text-sm">아이디어</text>
+
+  <!-- L2 → L3 arrow -->
+  <line x1="540" y1="476" x2="540" y2="628" stroke="#4ecdc4" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- L3 → Approval arrow -->
+  <path d="M460,680 L430,680 L430,532 L440,532" fill="none" stroke="#2a9d8f" stroke-width="1" marker-end="url(#arrow-teal)"/>
+  <text x="420" y="610" class="label" fill="#2a9d8f" transform="rotate(-90,420,610)">최종 승인 요청</text>
+
+  <!-- Approval → finalized -->
+  <path d="M600,532 L620,532 L620,476" fill="none" stroke="#2a9d8f" stroke-width="0.8" stroke-dasharray="3" marker-end="url(#arrow-teal)"/>
+  <text x="625" y="510" class="label" fill="#2a9d8f">승인:{id}</text>
+
+  <!-- ============ DATABASE ============ -->
+  <rect x="1020" y="500" width="360" height="240" rx="8" fill="#9b5de5" fill-opacity="0.04" stroke="#9b5de5" stroke-opacity="0.15"/>
+  <text x="1040" y="518" class="section-label" fill="#9b5de5">Supabase PostgreSQL</text>
+
+  <rect x="1040" y="530" width="160" height="100" rx="6" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.5"/>
+  <text x="1120" y="550" text-anchor="middle" class="box-text" fill="#c9a0ff">ideas</text>
+  <text x="1120" y="565" text-anchor="middle" class="box-text" fill="#c9a0ff">idea_contents</text>
+  <text x="1120" y="580" text-anchor="middle" class="box-text" fill="#c9a0ff">idea_versions</text>
+  <text x="1120" y="595" text-anchor="middle" class="box-text" fill="#c9a0ff">idea_events</text>
+  <text x="1120" y="610" text-anchor="middle" class="box-text" fill="#c9a0ff">idea_ai_rounds</text>
+
+  <rect x="1210" y="530" width="150" height="100" rx="6" fill="#3c1642" stroke="#9b5de5" stroke-opacity="0.5"/>
+  <text x="1285" y="550" text-anchor="middle" class="box-text" fill="#c9a0ff">idea_decision_log</text>
+  <text x="1285" y="565" text-anchor="middle" class="box-text" fill="#c9a0ff">idea_relations</text>
+  <text x="1285" y="585" text-anchor="middle" class="box-text-sm" fill="#888888">+ pgvector (1024dim)</text>
+  <text x="1285" y="600" text-anchor="middle" class="box-text-sm" fill="#888888">ivfflat index</text>
+
+  <rect x="1040" y="645" width="320" height="35" rx="5" fill="#3c1642" stroke="#888888" stroke-opacity="0.3"/>
+  <text x="1200" y="667" text-anchor="middle" class="box-text-sm">search_ideas_semantic() — Cohere embed-multilingual-v3.0</text>
+
+  <!-- WF4/WF5 → DB arrows -->
+  <line x1="1000" y1="450" x2="1120" y2="530" stroke="#9b5de5" stroke-width="1" marker-end="url(#arrow-purple)"/>
+  <line x1="1300" y1="450" x2="1285" y2="530" stroke="#9b5de5" stroke-width="1" marker-end="url(#arrow-purple)"/>
+
+  <!-- L2 WF2 → DB arrow -->
+  <path d="M730,455 L900,455 L900,500 L1040,545" fill="none" stroke="#9b5de5" stroke-width="0.8" stroke-dasharray="3" marker-end="url(#arrow-purple)"/>
+
+  <!-- ============ LEGEND ============ -->
+  <rect x="20" y="770" width="1360" height="45" rx="6" fill="#ffffff" fill-opacity="0.02"/>
+  <text x="40" y="793" class="legend-text" font-weight="bold">범례:</text>
+
+  <rect x="90" y="782" width="18" height="14" rx="3" fill="#2d6a4f" stroke="#52b788"/>
+  <text x="115" y="794" class="legend-text">입력 채널</text>
+
+  <rect x="185" y="782" width="18" height="14" rx="3" fill="#1b4965" stroke="#5fa8d3"/>
+  <text x="210" y="794" class="legend-text">메인 WF</text>
+
+  <rect x="275" y="782" width="18" height="14" rx="3" fill="#3d405b" stroke="#81b29a"/>
+  <text x="300" y="794" class="legend-text">Sub-WF (독립)</text>
+
+  <rect x="395" y="782" width="18" height="14" rx="3" fill="#1a535c" stroke="#4ecdc4"/>
+  <text x="420" y="794" class="legend-text">AI 모델</text>
+
+  <rect x="480" y="782" width="18" height="14" rx="3" fill="#2b2d42" stroke="#ef233c"/>
+  <text x="505" y="794" class="legend-text">Open WebUI</text>
+
+  <rect x="590" y="782" width="18" height="14" rx="3" fill="#4a3728" stroke="#d4a373"/>
+  <text x="615" y="794" class="legend-text">출력 채널</text>
+
+  <rect x="690" y="782" width="18" height="14" rx="3" fill="#3c1642" stroke="#9b5de5"/>
+  <text x="715" y="794" class="legend-text">Database</text>
+
+  <rect x="785" y="782" width="18" height="14" rx="3" fill="#264653" stroke="#2a9d8f"/>
+  <text x="810" y="794" class="legend-text">승인</text>
+
+  <!-- v2.2 changes note -->
+  <rect x="20" y="830" width="1360" height="260" rx="8" fill="#ffffff" fill-opacity="0.02" stroke="#f77f00" stroke-opacity="0.15"/>
+  <text x="40" y="852" font-size="11" font-weight="bold" fill="#f77f00" font-family="'Noto Sans CJK KR', sans-serif">v2.2 정합성 수정 사항</text>
+
+  <text x="40" y="875" class="box-text" fill="#cccccc">1. INPUT LAYER에 Open WebUI 추가 (v2.1 핵심인 인터페이스 이원화 반영)</text>
+  <text x="40" y="893" class="box-text" fill="#cccccc">2. OUTPUT LAYER에 GitHub, Open WebUI(결과 주입) 추가</text>
+  <text x="40" y="911" class="box-text" fill="#cccccc">3. 테이블명 오타 수정: ideas_relations → idea_relations</text>
+  <text x="40" y="929" class="box-text" fill="#cccccc">4. WF4, WF5를 독립 Sub-Workflow로 분리 명시 (WF1에 통합 X)</text>
+  <text x="40" y="947" class="box-text" fill="#cccccc">5. WF1에 IF 노드(텍스트 존재 확인) 추가</text>
+  <text x="40" y="965" class="box-text" fill="#cccccc">6. WF2 save 플로우에 WF4 임베딩 업데이트 호출 추가</text>
+  <text x="40" y="983" class="box-text" fill="#cccccc">7. WF3에 Merge+Aggregate 노드 추가</text>
+
+  <text x="700" y="875" class="box-text" fill="#cccccc">8. WF6, WF8에 idea_events INSERT 명시</text>
+  <text x="700" y="893" class="box-text" fill="#cccccc">9. WF7에 2번째 Code 노드(포맷팅) 역할 명시</text>
+  <text x="700" y="911" class="box-text" fill="#cccccc">10. WF3 idea_ai_rounds INSERT 위치 명확화 (각 병렬 AI별)</text>
+  <text x="700" y="929" class="box-text" fill="#cccccc">11. Slack 입력: 현재 미구현 → INPUT에서 제거</text>
+  <text x="700" y="947" class="box-text" fill="#cccccc">12. source_channel에서 'slack' 제거</text>
+  <text x="700" y="965" class="box-text" fill="#cccccc">13. 로드맵 Phase 4를 WF4/WF5 먼저 구축으로 변경</text>
+  <text x="700" y="983" class="box-text" fill="#cccccc">14. 가이드·흐름도·n8n 다이어그램 3자료 완전 정합</text>
+</svg>
