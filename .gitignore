@@ -1,15 +1,29 @@
-# 민감 정보
+﻿# Sensitive local files
 .env
+.env.*
+*.env
 .mcp.json
+Keys.md
+*Keys.md
 
-# 불필요한 파일
-*.svg           # n8n_node_diagram, workflow_diagram
-z_imsi.md       # 임시 파일
+# Temporary files
+z_imsi.md
+*.tmp
+*.bak
+*.log
 
-# OS 파일
+# Generated diagrams and exports
+*.svg
+
+# OS metadata
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Claude Code 내부 파일
+# Claude Code local files
 .claude/worktrees/
 .claude/settings.local.json
+
+# Editor folders
+.vscode/
+.idea/
